@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <title>后AI研究所 | 10years2AGI 社会变革宣言</title>
+    <meta name="theme-color" content="#ffc91d"/>
+    <link rel="icon" href="../img/favicon.ico" />
+    <link rel="stylesheet" href="../css/common.css">
+    <link rel="stylesheet" href="../css/bootstrap.min.css">
+    <link rel="stylesheet" href="../css/font-awesome.min.css">
+    <link rel="stylesheet" href="../css/animate.css">
+    <link rel="stylesheet" href="../css/templatemo_style.css">
+    <link rel="stylesheet" href="../css/nav.css">
+    <!-- 备用 font-awesome CDN -->
+    <link href="https://cdn.bootcss.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, maximum-scale=1, initial-scale=1"/>
+
+<style>
+        /* ========== 全局重置 ========== */
+        body, html {
+            height: 100%;
+            margin: 0;
+            background: #1e2127;  /* 覆盖 common.css 的背景图 */
+        }
+        body {
+            display: flex;
+            flex-direction: column;
+        }
+        .nav {
+            flex-shrink: 0;
+        }
+        main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+        }
+        #menu-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            padding: 0 20px;
+        }
+        .homepage.home-section {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            max-width: none;
+            width: 100%;
+            margin: 0;
+            padding: 0;
+        }
+        .home-intro {
+            flex-shrink: 0;
+            padding: 20px 0 0;
+        }
+        /* ========== 卡片轮播容器 ========== */
+        .carousel-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 10px 30px;
+            min-height: 0;
+        }
+        .single-card-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+            min-height: 400px;
+        }
+        /* 卡片样式：确保可滚动且高度合适 */
+        .card-item {
+            width: 100%;
+            max-width: 800px;
+            height: auto;
+            max-height: calc(100vh - 350px);
+            min-height: 300px;
+            background: #2a2f35;
+            border-radius: 24px;
+            padding: 30px 30px 40px 30px;
+            overflow-y: auto !important;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+            border: 1px solid #46494f;
+            color: #ececec;
+            line-height: 1.6;
+            font-size: 1rem;
+            transition: transform 0.2s, border-color 0.2s;
+            margin: 0 auto;
+            scrollbar-width: thin;
+            scrollbar-color: #ffc91d #3a3f48;
+        }
+        .card-item::-webkit-scrollbar {
+            width: 8px;
+            background: #3a3f48;
+            border-radius: 10px;
+        }
+        .card-item::-webkit-scrollbar-thumb {
+            background: #ffc91d;
+            border-radius: 10px;
+        }
+        .card-item:hover {
+            border-color: #ffc91d;
+            transform: translateY(-5px);
+        }
+        .card-item h3 {
+            color: #ffc91d;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            border-left: 5px solid #ffc91d;
+            padding-left: 15px;
+        }
+        .card-item h4 {
+            color: #ffc91d;
+            font-size: 1.2rem;
+            margin: 15px 0 8px;
+        }
+        .card-item p {
+            margin-bottom: 1rem;
+            color: #ddd;
+        }
+        .card-item strong {
+            color: #ffc91d;
+        }
+        /* 卡片内小图标网格 */
+        .mini-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 15px 0 10px;
+        }
+        .mini-grid .grid-cell {
+            flex: 1 0 calc(50% - 10px);
+            background: #3a3f48;
+            border-radius: 12px;
+            padding: 12px 5px;
+            text-align: center;
+            color: #ffc91d;
+            font-size: 0.9rem;
+            transition: 0.2s;
+            border: 1px solid #555b66;
+        }
+        .mini-grid .grid-cell i {
+            font-size: 24px;
+            display: block;
+            margin-bottom: 5px;
+        }
+        .mini-grid .grid-cell:hover {
+            background: #4a505c;
+            border-color: #ffc91d;
+        }
+        .inner-projects {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 15px 0;
+        }
+        .inner-projects .inner-item {
+            background: #333842;
+            border-radius: 12px;
+            padding: 10px;
+            flex: 1 0 calc(50% - 8px);
+            text-align: center;
+            color: #ffc91d;
+            border: 1px solid #5a6070;
+        }
+        /* ========== 分页控件 - 强制显示且不受外部影响 ========== */
+        .cards-pagination {
+            flex-shrink: 0;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            gap: 20px !important;
+            padding: 10px 0 20px !important;
+            margin-top: 0 !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+            position: relative;
+            z-index: 100;
+        }
+        .pagination-arrow {
+            background: #2a2f35;
+            border: 1px solid #46494f;
+            color: #ffc91d;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex !important;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.2s;
+            user-select: none;
+        }
+        .pagination-arrow:hover {
+            background: #3a3f48;
+            border-color: #ffc91d;
+            transform: scale(1.05);
+        }
+        .pagination-arrow.disabled {
+            opacity: 0.3;
+            pointer-events: none;
+            border-color: #555;
+            color: #aaa;
+        }
+        .pagination-dots {
+            display: flex !important;
+            gap: 16px !important;
+        }
+        .dot {
+            width: 16px !important;
+            height: 16px !important;
+            border-radius: 50% !important;
+            background: #7a7f8a !important;
+            border: 2px solid #aaa !important;
+            cursor: pointer !important;
+            transition: all 0.2s !important;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.5) !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+        }
+        .dot.active {
+            background: #ffc91d !important;
+            border-color: #ffffff !important;
+            transform: scale(1.3) !important;
+            box-shadow: 0 0 10px #ffc91d !important;
+        }
+        /* 底部footer */
+        .footer-copyright {
+            flex-shrink: 0;
+            text-align: center;
+            padding: 15px;
+            border-top: 2px solid #46494f;
+            background: #1e2127;
+            color: #aaa;
+        }
+        .footer-copyright a {
+            color: #ffc91d;
+        }
+        /* 装饰边框 */
+        .border-top, .border-left, .border-right, .border-bottom {
+            z-index: 5;
+            pointer-events: none;
+        }
+        /* 移动端适配 */
+        @media (max-width: 600px) {
+            .card-item {
+                max-width: 95vw;
+                padding: 20px 15px;
+            }
+        }
+        .home-intro h2 p {
+            color: #ccc;
+        }
+    </style>
+</head>
+<body>
+    <!-- 头部导航 (保持不变) -->
+    <div class="nav">
+        <img src="..\头像.png" alt="logo 图">
+        <span class="title">后AI研究所|主页</span>
+        <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</p>
+        <a href="index.html"><p>主页</p></a>
+        <a href="blog.html"><p>光谱</p></a>
+        <a href="collect.html"><p>概念地图</p></a>
+        <a href="interest.html"><p>两难题</p></a>
+        <a href="food.html"><p>未来宪章</p></a>
+        <a href="trip.html"><p>共创</p></a>
+        <a href="..\Advanced AI.html"><p>返回首页</p></a>
+    </div>       
+    <main>
+        <div id="menu-container">
+            <div id="menu-1" class="homepage home-section container">
+                <!-- 标题区域 -->
+                <div class="home-intro text-center">
+                    <h2 class="welcome-title animated fadeInDown">
+                        10years2AGI：面向所有人的社会变革宣言
+                        <p style="font-size: 1.2rem; margin-top: 10px;">——在海啸到来之前，学会共同造舟与冲浪</p>
+                    </h2>
+                    <div style="border-bottom: 2px solid #ffc91d; width: 100px; margin: 20px auto;"></div>
+                </div>
+
+                <!-- 轮播卡片区域 -->
+                <div class="carousel-container">
+                    <div class="single-card-wrapper" id="cardWrapper">
+                        <!-- 卡片1: 背景 (默认显示) -->
+                        <div class="card-item animated fadeInUp" data-index="0">
+                            <h3>一、背景：海啸未至，恐惧先行</h3>
+                            <p>在真正的海啸到来之前，人们的恐惧会率先抵达。我们无法真正想象一个纯粹由 AI 及其占有者主导的自由市场。当社会的基本生产不再需要人类，当大部分商品和服务可以在近乎零边际成本下被复制，我们习以为常的工作所带来的存在感与收入分配，将同时受到致命冲击。</p>
+                            <p>在悲观的未来图景中，随着 AGI 的逐渐逼近，现实会像逐年极端的气候一样剧烈波动：数以亿计的岗位被迅速撤销，不出数月，大量人群失业，生活无以为继。政府被迫准备前所未有的救济金，希望用传统办法“拉动就业”，却发现这一次，也许是人类最后一项伟大发明，带来了永恒的失业，或被迫的集体退休。</p>
+                            <p>更值得警惕的是，这场替代效应与第一次、第二次工业革命都不同。以往机器取代的是部分体力劳动，而今 AI 在写作、编程、设计、科研等多领域超越人类能力，人类主体性的第一次全面危机正在逼近：我们不再只是被剥夺工作，而是被质疑存在的必要性。</p>
+                            <p>一切起点看上去如此寻常：只是一场围棋对弈。Alphago 战胜柯洁，人们惊叹却仍心存侥幸。几年后，当 AI 写就小说、谱曲作画，那些我们曾以为只属于人类灵魂的表达，自留地也相继失守。程序员的工作被快速替代，只有金字塔尖极少数人暂时幸存。</p>
+                            <p>人类前行的动力，历史上总是建立在“资源稀缺”的假设上。而当“空气里可以生产出馒头”的隐喻逐渐接近现实，当总体生产力已经足以养活全体人类，旧有的问题正在退场，一个更本质的问题浮现出来：<strong>当稀缺性物品不再稀缺，人类不再为生存奔命时，我们如何面对存在的空虚？当货币和智能共同带来前所未有的富足，我们如何重新设计分配与权利？</strong> 这不再是技术工程题，而是全人类的政治哲学与社会治理问题。</p>
+                        </div>
+
+                        <!-- 卡片2: 两种未来叙事 (初始隐藏) -->
+                        <div class="card-item animated fadeInUp" data-index="1" style="display: none;">
+                            <h3>二、两种未来叙事：地狱模式与伊甸园之间</h3>
+                            <p>在最悲观的演绎下，「塔尖人」掌握 AGI 资源和算力，成为真正的食利阶层；中产阶级被彻底挤出，社会结构退化为前 0.1% 与其余 99.9% 的极端分化。科技界已有类似的预言：2027 年左右，AI 可能开启长达 10–15 年的“地狱模式”——白领岗位被成片收割，中产阶级在全球范围内大面积消失，旧有的社会契约失效。</p>
+                            <p>某种形式的“全民基本收入”或许会在 2040 年前后得到试验和推广，以缓冲这一断层式变迁。但在通往乌托邦的路上，我们可能要先穿越一个漫长而混沌的灰色带。我们也许正站在这样一个阈限点上：从现在起的十年，将像一场黎明前的海啸风暴，暴露旧世界的一切裂缝。</p>
+                            <p>2042 年究竟是乌托邦还是新的深渊尚未可知。但它为我们提供了两个清晰的洞见：1. 人类需要找到穿越阵痛期的治理路径；2. 我们需要探索与未来更适配的分配制度与治理实验。</p>
+                            <div class="mini-grid">
+                                <div class="grid-cell"><i class="fa fa-balance-scale"></i>治理路径</div>
+                                <div class="grid-cell"><i class="fa fa-flask"></i>平行试验</div>
+                            </div>
+                        </div>
+
+                        <!-- 卡片3: 社会治理视角 -->
+                        <div class="card-item animated fadeInUp" data-index="2" style="display: none;">
+                            <h3>三、社会治理视角：AI 如何嵌入，而不是统治社会</h3>
+                            <p>如果说工业革命考验的是“如何驯服蒸汽机”，那么 AGI 革命考验的是“如何以公共理性驯服算法”。AI 是即将深度嵌入治理结构的“认知基础设施”。我们主张的基本立场是：<strong>AI 做知识提炼，人类做价值裁决。</strong> AI 算法可以成为社会治理的重要支撑，却永远不应成为自动决策者。</p>
+                            <p>为此，我们需要一种新的社会治理信息系统与制度组合：通过 AI 语义分析、区块链存证确权、去中心化身份（DID）、透明的算法审计等，使“AI+区块链”成为民主扩展的工具。</p>
+                            <div class="inner-projects">
+                                <div class="inner-item"><i class="fa fa-database"></i> 语义分析</div>
+                                <div class="inner-item"><i class="fa fa-link"></i> 链上存证</div>
+                                <div class="inner-item"><i class="fa fa-id-card"></i> 数字身份</div>
+                                <div class="inner-item"><i class="fa fa-eye"></i> 算法审计</div>
+                            </div>
+                        </div>
+
+                        <!-- 卡片4: 逃亡与冲浪 -->
+                        <div class="card-item animated fadeInUp" data-index="3" style="display: none;">
+                            <h3>四、逃亡与冲浪：每个人的站位选择</h3>
+                            <p>面对巨浪，人群的第一反应往往是“逃亡”：逃往“内陆”（考公、考编、考研），逃向“离网生活”（回乡、生态社区），逃入虚无式的娱乐。而另一种姿态，是学会冲浪：进入“浪尖”投身大厂，学习与 AI 协作，参与新制度设计。</p>
+                            <p>我们并不以道德优劣来区分“逃亡者”与“冲浪者”。重要的是：所有路径都应该是有尊严的、被保障的合法选项；社会需要为不同人群提供清晰的路径图与安全网。</p>
+                            <p style="text-align: center; margin:15px 0 0">
+                                <i class="fa fa-umbrella" style="color:#ffc91d; font-size: 30px; margin-right: 20px;"></i>
+                                <i class="fa fa-sun-o" style="color:#ffc91d; font-size: 30px;"></i>
+                            </p>
+                        </div>
+
+                        <!-- 卡片5: 机遇 -->
+                        <div class="card-item animated fadeInUp" data-index="4" style="display: none;">
+                            <h3>五、机遇：在坍缩之前重建主体性</h3>
+                            <p><strong>1. 夺回人生的主体性：</strong>教育与成长的重心转向“练就一种与不确定性共处的能力”。</p>
+                            <p><strong>2. 未来新经济体尚未诞生：</strong>基于 AGI 的小型创业体、社会语料确权的“知识股权共同体”、未来原住民。</p>
+                            <p><strong>3. 想象力、创造力与工具驾驭力：</strong>跨学科想象力、存在性创造力、工具驾驭力，让 AGI 成为外接大脑。</p>
+                            <p><strong>4. AI 嵌入社会的开放度与路径选择：</strong>多中心开源生态？智力公地？可审计的公共基础设施？今天我们仍然拥有对“未来制度原型”的想象权。</p>
+                            <div class="mini-grid" style="margin-top:10px;">
+                                <div class="grid-cell"><i class="fa fa-heart"></i>主体性</div>
+                                <div class="grid-cell"><i class="fa fa-cubes"></i>新经济体</div>
+                                <div class="grid-cell"><i class="fa fa-lightbulb-o"></i>创造力</div>
+                                <div class="grid-cell"><i class="fa fa-globe"></i>多中心</div>
+                            </div>
+                        </div>
+
+                        <!-- 卡片6: 行动纲领 -->
+                        <div class="card-item animated fadeInUp" data-index="5" style="display: none;">
+                            <h3>六、行动纲领：从社会治理到日常实践</h3>
+                            <p><strong>（一）背景铺陈：</strong>通俗读本、AIGC短片、IP故事；开展“AGI公民教育”。</p>
+                            <p><strong>（二）时代形势：</strong>转向“主体性—工具驾驭—公共参与”教育；承认逃亡的合理性；鼓励冲浪者反馈知识。</p>
+                            <p><strong>（三）想象与选择：</strong>构建“未来案例”库，利用信息系统收集想象，可视化不同路径。</p>
+                            <p><strong>（四）发起形式：</strong>Vibe Coding、新科学确权、新IP上链、MVP实验、社区交互产品。</p>
+                            <div class="inner-projects">
+                                <div class="inner-item">Vibe Coding</div>
+                                <div class="inner-item">新科学确权</div>
+                                <div class="inner-item">IP上链</div>
+                                <div class="inner-item">MVP实验</div>
+                                <div class="inner-item">社区交互</div>
+                                <div class="inner-item">链上确权</div>
+                            </div>
+                        </div>
+
+                        <!-- 卡片7: 主体性宣言 + 结尾 -->
+                        <div class="card-item animated fadeInUp" data-index="6" style="display: none;">
+                            <h3>七、主体性宣言：在现实坍缩之前，主动选择未来</h3>
+                            <p>主体性不是自动赠与的，而是需要被重新争取和维护的。在个人层面，主体性意味着敢于提出自己的问题；在社会层面，意味着不把重大决策交给黑箱模型；在制度层面，意味着让每一次发声成为有证据力的“社会语料”。</p>
+                            <p>因此，我们号召：主动去想象我们真正想要的未来，主动把自己的想象说出来、写出来、画出来、编码出来，并通过去中心化工具确权与分享。在日常工作、创作和生活实践中，尽力使我们所参与的技术、制度、组织朝向那个想要的未来微小偏转。</p>
+                            <p style="font-weight:bold; color:#ffc91d;">未来不是天启，而是由千千万万人的微小实践缓慢汇合而来。</p>
+                            <p style="border-top:1px solid #46494f; padding-top:15px; margin-top:15px; font-size:1.2rem; text-align: center;">10years2AGI，不是一句口号，而是一份长达十年的共同作业。<br>没有人是旁观者。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 分页控件：左右箭头 + 七个圆点 (已静态化) -->
+                <div class="cards-pagination" id="cardsPagination">
+                    <div class="pagination-arrow" id="prevCard"><i class="fa fa-chevron-left"></i></div>
+                    <div class="pagination-dots" id="paginationDots">
+                        <span class="dot active" data-index="0"></span>
+                        <span class="dot" data-index="1"></span>
+                        <span class="dot" data-index="2"></span>
+                        <span class="dot" data-index="3"></span>
+                        <span class="dot" data-index="4"></span>
+                        <span class="dot" data-index="5"></span>
+                        <span class="dot" data-index="6"></span>
+                    </div>
+                    <div class="pagination-arrow" id="nextCard"><i class="fa fa-chevron-right"></i></div>
+                </div>
+
+            </div> <!-- end menu-1 -->
+        </div> <!-- end menu-container -->
+
+        <!-- 底部footer -->
+        <div class="footer-copyright">
+            <p><a href="index.html" style="color:#ffc91d;">回到首页</a> &nbsp;|&nbsp; 
+            © 2026 By <a href="https://www.oyyandwjw.cn" target="_blank">Nir_J</a> · 后AI研究所 · </p>
+        </div>
+
+        <!-- 装饰边框 -->
+        <span class="border-top"></span>
+        <span class="border-left"></span>
+        <span class="border-right"></span>
+        <span class="border-bottom"></span>
+    </main>
+
+    <!-- 脚本：放在最后，避免被外部脚本干扰 -->
+    <script>
+        (function() {
+            // 立即执行，确保 DOM 已加载
+            function init() {
+                const wrapper = document.getElementById('cardWrapper');
+                if (!wrapper) return;
+                let cards = Array.from(wrapper.querySelectorAll('.card-item'));
+                if (cards.length === 0) return;
+
+                const prevBtn = document.getElementById('prevCard');
+                const nextBtn = document.getElementById('nextCard');
+                let dots = document.querySelectorAll('.dot');
+
+                // 如果圆点数量不对，强制重建（防御外部脚本删除）
+                if (dots.length !== 7) {
+                    console.warn('圆点数量异常，重新生成');
+                    const dotsContainer = document.getElementById('paginationDots');
+                    if (dotsContainer) {
+                        dotsContainer.innerHTML = '';
+                        for (let i = 0; i < 7; i++) {
+                            const dot = document.createElement('span');
+                            dot.className = 'dot' + (i === 0 ? ' active' : '');
+                            dot.setAttribute('data-index', i);
+                            dotsContainer.appendChild(dot);
+                        }
+                        dots = dotsContainer.querySelectorAll('.dot');
+                    }
+                }
+
+                let currentIndex = 0;
+
+                function showCard(index) {
+                    if (index < 0 || index >= cards.length) return;
+                    cards.forEach((card, i) => {
+                        card.style.display = i === index ? 'block' : 'none';
+                    });
+                    dots.forEach((dot, i) => {
+                        if (i === index) {
+                            dot.classList.add('active');
+                        } else {
+                            dot.classList.remove('active');
+                        }
+                    });
+                    if (prevBtn) {
+                        prevBtn.classList.toggle('disabled', index <= 0);
+                    }
+                    if (nextBtn) {
+                        nextBtn.classList.toggle('disabled', index >= cards.length - 1);
+                    }
+                    currentIndex = index;
+                }
+
+                // 绑定圆点点击
+                dots.forEach(dot => {
+                    dot.addEventListener('click', function() {
+                        const idx = parseInt(this.dataset.index, 10);
+                        if (!isNaN(idx)) showCard(idx);
+                    });
+                });
+
+                if (prevBtn) {
+                    prevBtn.addEventListener('click', function() {
+                        if (currentIndex > 0) showCard(currentIndex - 1);
+                    });
+                }
+                if (nextBtn) {
+                    nextBtn.addEventListener('click', function() {
+                        if (currentIndex < cards.length - 1) showCard(currentIndex + 1);
+                    });
+                }
+
+                // 初始化
+                showCard(0);
+            }
+
+            // 如果 DOM 已加载则立即执行，否则监听事件
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', init);
+            } else {
+                init();
+            }
+        })();
+    </script>
+</body>
+</html>
